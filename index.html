@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：国家仏教の展開と白鳳文化・天平文化</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 45%, #b45309 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-gopuram"></i> 高校日本史探究 プリントNo.12 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>国家仏教・白鳳文化・天平文化 クイズ</span>
+        </h1>
+        <p class="text-purple-100 text-xs md:text-sm mt-1">鎮護国家の仏教・南都六宗と鑑真・白鳳文化の清新さ・天平文化の国際色と名作を完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-purple-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-dharmachakra"></i><i class="fa-solid fa-scroll"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">日本史一問一答クイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                全20問の4択形式問題です。<br>
+                プリントNo.12「国家仏教・南都六宗・鑑真・行基・神仏習合」「白鳳文化の特色と美術」「天平文化の教育・史書・文学・建築・彫刻・工芸」を完全網羅！
+            </p>
+
+            <div class="bg-purple-50/90 rounded-2xl p-4 mb-6 text-left border border-purple-200">
+                <h3 class="font-bold text-purple-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-purple-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 飛鳥・白鳳・天平の時代別美術作品・技法の整理カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-purple-700 to-amber-600 hover:from-purple-600 hover:to-amber-500 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-purple-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-purple-700 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-purple-700 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-purple-700 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-purple-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-purple-700 tracking-wider uppercase">国家仏教・白鳳・天平文化 (No.12)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-purple-700 mb-4">ランク判定中...</p>
+
+            <div class="bg-purple-50/90 rounded-2xl p-5 mb-5 border border-purple-200">
+                <div class="text-xs text-purple-800 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-purple-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-purple-800">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-purple-900">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-purple-700 hover:bg-purple-600 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント12要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-purple-100/80 text-xs">
+        高校日本史探究 授業プリントNo.12「国家仏教の展開と白鳳文化・天平文化」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-amber-500"></i> 国家仏教・白鳳・天平文化（No.12）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">文化史は「時代区分×作品名×技法・特徴」のセットで攻略！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-purple-50 rounded-xl border border-purple-200">
+                    <span class="font-bold text-purple-900 block mb-1">🙏 国家仏教の展開</span>
+                    <ul class="list-disc list-inside space-y-1 text-purple-950">
+                        <li><b>鎮護国家</b>：国分寺・国分尼寺、盧舎那仏（大仏）造立。</li>
+                        <li><b>南都六宗</b>：<b>三論・成実・法相・倶舎・華厳・律</b>（学派＝教理研究が中心）。</li>
+                        <li><b>鑑真</b>：僧尼令による統制下、753年に来朝し東大寺に戒壇設立・唐招提寺建立。<b>天下の三戒壇</b>（東大寺・筑紫観世音寺・下野薬師寺）。</li>
+                        <li><b>社会事業と神仏習合</b>：<b>行基</b>（民間布教・布施屋など社会事業）、光明皇后（悲田院・施薬院）。<b>神仏習合</b>（神宮寺の建立・神前読経）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">✨ 白鳳文化（天武・持統朝〜710年頃）</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>特色</b>：<b>初唐文化</b>の影響を受けた<b>清新</b>（生気のある若々しい）な文化。国家仏教の成立（大官大寺・薬師寺、護国経典の金光明経・仁王経）。</li>
+                        <li><b>文芸</b>：漢詩文（大津皇子）、和歌（柿本人麻呂・額田王）。</li>
+                        <li><b>美術</b>：【建築】薬師寺東塔【彫刻】興福寺仏頭・薬師寺金堂薬師三尊像・薬師寺東院堂聖観音像・法隆寺夢違観音像【絵画】法隆寺金堂壁画・高松塚古墳壁画・キトラ古墳壁画。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🏛️ 天平文化（聖武天皇・平城京中心）</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>特色・教育</b>：<b>盛唐文化</b>の国際色豊かな貴族文化。<b>大学</b>（式部省管轄・五位以上の貴族子弟）、<b>国学</b>（地方・郡司の子弟）、<b>芸亭</b>（石上宅嗣の私設公開図書館）。</li>
+                        <li><b>文学・史書・地誌</b>：『万葉集』（20巻・約4500首・万葉がな・東歌・防人歌）、『懐風藻』（751・最古の漢詩集）、『古事記』（712・稗田阿礼暗誦・太安万侶筆録）、『日本書紀』（720・舎人親王ら・六国史最初）、『風土記』（713撰上の詔・現存五風土記＝常陸・播磨・出雲・肥前・豊後）。</li>
+                        <li><b>美術（技法に注目！）</b>：【建築】東大寺法華堂・正倉院宝庫（校倉造）・唐招提寺金堂／講堂・法隆寺夢殿／伝法堂【彫刻】<b>乾漆像</b>（興福寺阿修羅像・東大寺法華堂不空羂索観音像・唐招提寺鑑真像・唐招提寺金堂盧舎那仏像）、<b>塑像</b>（東大寺法華堂日光・月光菩薩像、東大寺戒壇堂四天王像）【絵画】正倉院鳥毛立女屏風・薬師寺吉祥天像・過去現在絵因果経・百万塔陀羅尼【工芸】螺鈿紫檀五絃琵琶・漆胡瓶・白瑠璃碗・法隆寺金銀鍍龍首水瓶。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレ（雅楽風の華やかな和音）
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(587.33, 'triangle', now, 0.14, 0.25);        // D5
+                this.playTone(739.99, 'triangle', now + 0.08, 0.14, 0.25); // F#5
+                this.playTone(880.00, 'triangle', now + 0.16, 0.14, 0.25); // A5
+                this.playTone(1174.66, 'sine', now + 0.24, 0.4, 0.28);     // D6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(164.81, 'sawtooth', now, 0.2, 0.2);          // E3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [587.33, 739.99, 880.00, 1174.66, 880.00, 1174.66];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-purple-700';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.12)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 国家仏教と南都六宗 (No.12)",
+                question: "奈良時代に栄えた「南都六宗」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "南都六宗は現在の宗派と同じくそれぞれ独自の檀家制度を持ち、一般民衆の葬儀や現世利益の祈祷を専門に行った。",
+                dummyAnswers: [
+                    "三論・成実・法相・倶舎・華厳・律の六つの学派を指し、平城京の諸大寺を中心に仏教の教理研究が行われた。",
+                    "仏教の力で国家の安泰と繁栄を守る「鎮護国家」の思想と結びつき、国分寺・国分尼寺や東大寺盧舎那仏の造立が進められた。",
+                    "僧尼の行動や身分は律令の「僧尼令」によって厳しく統制されていた。"
+                ],
+                explanation: "南都六宗（三論・成実・法相・倶舎・華厳・律）は現代の宗派とは異なり、仏教の教理（哲学・学問）を研究する「学派」としての性格が強く、一つの寺院で複数の宗が併修されることもありました。"
+            },
+            {
+                category: "2. 鑑真の来朝と天下の三戒壇 (No.12)",
+                question: "唐の高僧・鑑真に関する説明および「天下（本朝）の三戒壇」の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "鑑真は753年に来朝して日本に正式な授戒制度（律宗）を伝え、東大寺・筑紫観世音寺・下野薬師寺に「天下の三戒壇」が設けられた。",
+                dummyAnswers: [
+                    "鑑真は聖徳太子の招きで百済から来朝し、法隆寺・四天王寺・飛鳥寺の三寺に戒壇を設けた。",
+                    "鑑真は東大寺に戒壇を設立したのち、晩年に平城京の西大寺を建立してそこで生涯を終えた。",
+                    "天下の三戒壇とは、東大寺・興福寺・薬師寺の三つの寺院に設けられた戒壇を指す。"
+                ],
+                explanation: "度重なる渡航失敗と失明を乗り越えて753年に来日した鑑真は、東大寺に戒壇を設けて聖武太上天皇らに授戒し、のちに唐招提寺を建立しました。正規の僧侶となる資格（戒）を授ける「天下の三戒壇」は、東大寺（中央）・筑紫観世音寺（西国）・下野薬師寺（東国）の3カ所です。"
+            },
+            {
+                category: "3. 社会事業と神仏習合 (No.12)",
+                question: "奈良時代の仏教と社会事業・神道との関係に関する説明として、誤っているものはどれか？",
+                correctAnswer: "神仏習合が進んだ結果、伊勢神宮や全国の神社はすべて廃止され、寺院へと作り変えられた。",
+                dummyAnswers: [
+                    "行基は当初「僧尼令」違反として弾圧されたが、民間布教とともに架橋・築池・布施屋の設置などの社会事業を行い、のちに大仏造立に協力して大僧正に任じられた。",
+                    "聖武天皇の皇后である光明皇后は、貧しい人や孤児を救済する悲田院や、病人に薬を施す施薬院を設けた。",
+                    "日本固有の神々も仏法を守護し、仏の教えによって救済される存在とみなす「神仏習合」が進み、神社の境内に神宮寺が建てられ、神前読経も行われた。"
+                ],
+                explanation: "日本の神と仏教を調和させる「神仏習合（しんぶつしゅうごう）」では、神社が廃止されたのではなく、神社の傍らに仏寺（神宮寺）を建てたり、神の前でお経を読む（神前読経）などして共存・融合していきました。"
+            },
+            {
+                category: "4. 白鳳文化の特色と文芸 (No.12)",
+                question: "7世紀後半（天武・持統朝〜平城京遷都頃）に栄えた「白鳳文化」の特徴に関する説明として、誤っているものはどれか？",
+                correctAnswer: "北魏様式の影響が強く、厳しく神秘的で左右対称な「古拙の美」を最大の特徴としている。",
+                dummyAnswers: [
+                    "初唐文化の影響を受け、生気のある若々しく「清新」な表現と構成の美を特色とする。",
+                    "天武天皇のもとで大官大寺や薬師寺の造営が進められ、『金光明経』や『仁王経』などの護国経典が重視された。",
+                    "文芸では大津皇子らの漢詩文や、柿本人麻呂・額田王らの優れた和歌が詠まれた。"
+                ],
+                explanation: "北魏様式・左右対称・古拙の美は「飛鳥文化」の特徴です。白鳳文化は「初唐文化」の影響を受け、丸みのある若々しく清新な表現が特徴です。"
+            },
+            {
+                category: "5. 白鳳文化の建築と彫刻 (No.12)",
+                question: "白鳳文化を代表する建築および彫刻作品の組み合わせとして、すべて正しいものはどれか？",
+                correctAnswer: "薬師寺東塔 ―― 興福寺仏頭 ―― 薬師寺金堂薬師三尊像 ―― 法隆寺夢違観音像",
+                dummyAnswers: [
+                    "法隆寺金堂 ―― 法隆寺釈迦三尊像 ―― 中宮寺半跏思惟像 ―― 飛鳥大仏",
+                    "東大寺法華堂 ―― 興福寺阿修羅像 ―― 唐招提寺鑑真像 ―― 東大寺戒壇堂四天王像",
+                    "唐招提寺金堂 ―― 法隆寺百済観音像 ―― 正倉院宝庫 ―― 薬師寺吉祥天像"
+                ],
+                explanation: "白鳳文化の代表作は、【建築】薬師寺東塔（各層に裳階がつき六重に見える三重塔）、【彫刻】興福寺仏頭（旧山田寺講堂本尊の頭部）、薬師寺金堂薬師三尊像、薬師寺東院堂聖観音像、法隆寺夢違観音像です。"
+            },
+            {
+                category: "6. 白鳳文化の絵画作品 (No.12)",
+                question: "白鳳文化を代表する絵画作品として、高句麗の古墳壁画（四神図・星宿図・女子群像など）や西域・インドの画風（暈繝彩色など）の影響を受けた作品の組み合わせはどれか？",
+                correctAnswer: "法隆寺金堂壁画 ―― 高松塚古墳壁画 ―― キトラ古墳壁画",
+                dummyAnswers: [
+                    "法隆寺玉虫厨子絵 ―― 中宮寺天寿国繍帳 ―― 薬師寺吉祥天像",
+                    "正倉院鳥毛立女屏風 ―― 過去現在絵因果経 ―― 源氏物語絵巻",
+                    "信貴山縁起絵巻 ―― 鳥獣人物戯画 ―― 伴大納言絵詞"
+                ],
+                explanation: "法隆寺金堂壁画（1949年焼損、文化財保護法制定の契機）、奈良県明日香村の高松塚古墳壁画（飛鳥美人と呼ばれる女子群像・四神図など）、キトラ古墳壁画（天文図・四神図など）はいずれも白鳳文化の代表的絵画です。"
+            },
+            {
+                category: "7. 天平文化の特色と教育機関 (No.12)",
+                question: "聖武天皇の時代を中心に平城京で栄えた「天平文化」の特色と教育・図書館施設に関する説明として、誤っているものはどれか？",
+                correctAnswer: "中央の「大学」は兵部省が管轄し、地方の「国学」には一般公民（農民）の子弟が全員入学して官吏を目指した。",
+                dummyAnswers: [
+                    "唐の玄宗皇帝の時代にあたる「盛唐文化」の影響を強く受け、シルクロードを通じた国際色豊かな貴族文化が花開いた。",
+                    "中央の官吏養成機関である「大学」は式部省が管轄し、原則として五位以上の貴族の子弟が入学した。",
+                    "石上宅嗣（いそのかみのやかつぐ）は、平城京の自邸内に日本最古の私設公開図書館である「芸亭（うんてい）」を設けた。"
+                ],
+                explanation: "「大学」は文官の人事を扱う式部省の管轄で五位以上の貴族の子弟（および東西史部の子など）が学び、地方の「国学」は国ごとに置かれ「郡司の子弟」が学びました。一般農民の子弟は入学できませんでした。"
+            },
+            {
+                category: "8. 天平文化の文学作品 (No.12)",
+                question: "天平文化期の文学作品である『万葉集』と『懐風藻』に関する説明として、誤っているものはどれか？",
+                correctAnswer: "『万葉集』は751年に淡海三船らによって編纂された日本最古の漢詩集であり、全20巻からなる。",
+                dummyAnswers: [
+                    "『万葉集』は全20巻・約4500首からなり、天皇・貴族から東国の農民の「東歌」や九州防衛に赴く兵士の「防人歌」まで幅広く収められている。",
+                    "『万葉集』では漢字の音や訓を借りて日本語の音節を表す「万葉がな」が用いられた。",
+                    "『懐風藻』は751年に成立した現存最古の漢詩集で、大友皇子や大津皇子らの漢詩が収められ、編者は淡海三船や石上宅嗣らとされる。"
+                ],
+                explanation: "『万葉集』は日本現存最古の和歌集（全20巻・約4500首、大伴家持らが編纂に関与）であり、751年成立の最古の漢詩集は『懐風藻（かいふうそう）』です。"
+            },
+            {
+                category: "9. 史書・地誌の編纂（古事記・日本書紀・風土記） (No.12)",
+                question: "奈良時代初期に編纂された史書・地誌に関する説明として、正しいものはどれか？",
+                correctAnswer: "『古事記』は712年に成立し、天武天皇の命で稗田阿礼が暗誦した帝紀・旧辞を太安万侶が筆録した全3巻の史書である。",
+                dummyAnswers: [
+                    "『日本書紀』は712年に太安万侶が単独で編纂した漢文体の史書で、六国史の最後に位置づけられる。",
+                    "『風土記』は720年に元正天皇の詔で編纂が命じられ、現在も全国60余カ国すべての原本が完全に残っている。",
+                    "現在ほぼ完全な形で残っている五風土記とは、大和・山城・摂津・河内・和泉の畿内5カ国の風土記である。"
+                ],
+                explanation: "『古事記』（712年・全3巻・稗田阿礼暗誦／太安万侶筆録）、『日本書紀』（720年・全30巻・舎人親王ら編纂・編年体の正史で六国史の最初）、『風土記』（713年元明天皇の撰上の詔・現存五風土記＝常陸・播磨・出雲・肥前・豊後）を正確に区別しましょう！"
+            },
+            {
+                category: "10. 現存する五風土記の組み合わせ (No.12)",
+                question: "713年の詔によって編纂された『風土記』のうち、現在までほぼ完全な形（出雲国風土記は完本）で伝わっている「五風土記」の5カ国の組み合わせとして正しいものはどれか？",
+                correctAnswer: "常陸 ―― 播磨 ―― 出雲 ―― 肥前 ―― 豊後",
+                dummyAnswers: [
+                    "大和 ―― 近江 ―― 伊勢 ―― 尾張 ―― 美濃",
+                    "陸奥 ―― 出羽 ―― 越後 ―― 信濃 ―― 上野",
+                    "筑前 ―― 筑後 ―― 肥後 ―― 日向 ―― 薩摩"
+                ],
+                explanation: "現存する五風土記は「常陸（ひたち）・播磨（はりま）・出雲（いずも）・肥前（ひぜん）・豊後（ぶんご）」の5カ国です（特に関東の常陸、山陽の播磨、山陰の出雲、九州の肥前・豊後と地域ごとに覚えると忘れにくくなります）。"
+            },
+            {
+                category: "11. 天平文化の建築作品 (No.12)",
+                question: "天平文化を代表する建築作品として、プリントNo.12に挙げられているものの組み合わせはどれか？",
+                correctAnswer: "東大寺法華堂 ―― 正倉院宝庫 ―― 唐招提寺金堂 ―― 法隆寺夢殿",
+                dummyAnswers: [
+                    "法隆寺金堂 ―― 法隆寺五重塔 ―― 薬師寺東塔 ―― 飛鳥寺",
+                    "平等院鳳凰堂 ―― 中尊寺金色堂 ―― 厳島神社 ―― 室生寺五重塔",
+                    "東大寺南大門 ―― 円覚寺舎利殿 ―― 金閣 ―― 銀閣"
+                ],
+                explanation: "天平文化の建築は、東大寺法華堂（三月堂）、正倉院宝庫（校倉造）、唐招提寺金堂・講堂（平城宮の朝集殿を移築）、法隆寺夢殿（八角円堂）・伝法堂などです。"
+            },
+            {
+                category: "12. 天平彫刻の技法：乾漆像と塑像 (No.12)",
+                question: "天平文化では「乾漆像（かんしつぞう）」と「塑像（そぞう）」という新しい技法による写実的な彫刻が盛んに作られた。技法と作品の組み合わせとして正しいものはどれか？",
+                correctAnswer: "乾漆像：興福寺阿修羅像・唐招提寺鑑真像 ／ 塑像：東大寺法華堂日光・月光菩薩像・東大寺戒壇堂四天王像",
+                dummyAnswers: [
+                    "乾漆像：東大寺戒壇堂四天王像・東大寺法華堂日光菩薩像 ／ 塑像：興福寺阿修羅像・唐招提寺鑑真像",
+                    "金銅像：興福寺阿修羅像・東大寺法華堂不空羂索観音像 ／ 木彫像：唐招提寺鑑真像・東大寺戒壇堂四天王像",
+                    "乾漆像：薬師寺金堂薬師三尊像・法隆寺釈迦三尊像 ／ 塑像：中宮寺半跏思惟像・法隆寺百済観音像"
+                ],
+                explanation: "【乾漆像（麻布を漆で貼り重ねて成形）】＝興福寺阿修羅像、東大寺法華堂不空羂索観音像、唐招提寺鑑真像、唐招提寺金堂盧舎那仏像。【塑像（粘土を盛り上げて成形）】＝東大寺法華堂日光・月光菩薩像、東大寺戒壇堂四天王像。この技法の区別は大学入試超頻出です！"
+            },
+            {
+                category: "13. 乾漆像の代表作 (No.12)",
+                question: "次の天平文化の彫刻作品のうち、粘土で作られた「塑像」ではなく、漆と麻布を用いた「乾漆像（脱活乾漆造など）」に分類されるものはどれか？",
+                correctAnswer: "東大寺法華堂不空羂索観音像",
+                dummyAnswers: [
+                    "東大寺法華堂日光菩薩像",
+                    "東大寺法華堂月光菩薩像",
+                    "東大寺戒壇堂四天王像"
+                ],
+                explanation: "東大寺法華堂（三月堂）の本尊である「不空羂索観音像（ふくうけんさくかんのんぞう）」は乾漆像ですが、その左右に安置されている「日光菩薩像・月光菩薩像」および「東大寺戒壇堂四天王像」は粘土で作られた「塑像」です。"
+            },
+            {
+                category: "14. 天平文化の絵画と印刷物 (No.12)",
+                question: "天平文化の絵画や経典・印刷物に関する説明として、誤っているものはどれか？",
+                correctAnswer: "『百万塔陀羅尼』は聖武天皇が東大寺大仏の開眼供養のために作らせた木版印刷物であり、現存最古の印刷物として知られる。",
+                dummyAnswers: [
+                    "正倉院宝物の『鳥毛立女屏風』には、唐の美人画の影響を受けた豊満な女性（樹下美人図）が描かれている。",
+                    "『薬師寺吉祥天像』は、麻布に極彩色で描かれた豊麗な天女像で、唐の貴婦人の姿が反映されている。",
+                    "『過去現在絵因果経』は、釈迦の前世と現世の物語を上段に絵、下段に経文を配して描いた絵巻物形式の経典である。"
+                ],
+                explanation: "『百万塔陀羅尼（ひゃくまんとうだらに）』は、恵美押勝の乱（764年）平定後、孝謙（称徳）天皇が鎮護国家・戦没者供養のために百万基の小型木塔を作らせ、その中に納めた陀羅尼経の印刷物です（製作年が明確な世界最古級の現存印刷物）。"
+            },
+            {
+                category: "15. 天平文化の工芸品と正倉院宝物 (No.12)",
+                question: "聖武天皇の遺愛品などを納めた正倉院宝物や法隆寺献納宝物などの天平工芸品に関する組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "銅鐸・三角縁神獣鏡 ―― 弥生・古墳時代から伝わる国産青銅器の代表例",
+                dummyAnswers: [
+                    "螺鈿紫檀五絃琵琶（らでんしたんのごげんびわ） ―― 紫檀の胴に夜光貝の螺鈿細工を施した西域起源の五絃琵琶",
+                    "漆胡瓶（しっこへい）・白瑠璃碗（はくるりのわん） ―― ササン朝ペルシアなど西アジアの様式・技術が伝わる水差しやカットグラス",
+                    "法隆寺金銀鍍龍首水瓶（きんぎんとりゅうしゅすいびょう） ―― ペルシア風の器形に中国の龍の装飾を組み合わせた水差し"
+                ],
+                explanation: "正倉院宝物には、螺鈿紫檀五絃琵琶・漆胡瓶・白瑠璃碗など、唐やシルクロードを通じて伝わった西域・ペルシア・インドなどの国際色豊かな工芸品が多数残されています。"
+            },
+            {
+                category: "16. 白鳳文化と天平文化の比較 (No.12)",
+                question: "白鳳文化と天平文化の時代背景や美術作品の対比として、正しいものはどれか？",
+                correctAnswer: "白鳳文化は初唐文化の影響を受けた清新な文化で薬師寺金堂薬師三尊像が代表作であり、天平文化は盛唐文化の影響を受けた国際色豊かな文化で興福寺阿修羅像が代表作である。",
+                dummyAnswers: [
+                    "白鳳文化は盛唐文化の影響を受けた国風文化であり、天平文化は宋文化の影響を受けた武家文化である。",
+                    "白鳳文化は平城京を中心に栄えて『万葉集』が生まれ、天平文化は飛鳥を中心に栄えて『古事記』が生まれた。",
+                    "薬師寺東塔は天平文化の代表建築であり、正倉院宝庫は白鳳文化の代表建築である。"
+                ],
+                explanation: "【白鳳文化】天武・持統朝〜平城京遷都頃／初唐文化の影響／清新・若々しい／薬師寺東塔・薬師寺金堂薬師三尊像・高松塚古墳壁画。【天平文化】聖武天皇・平城京中心／盛唐文化の影響／国際色豊かな貴族文化／東大寺法華堂・正倉院・興福寺阿修羅像・『万葉集』。"
+            },
+            {
+                category: "17. 仏像と安置寺院の照合 (No.12)",
+                question: "次の仏像と、それが安置されている寺院の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "夢違観音像 ―― 薬師寺",
+                dummyAnswers: [
+                    "阿修羅像 ―― 興福寺",
+                    "鑑真像 ―― 唐招提寺",
+                    "日光・月光菩薩像 ―― 東大寺法華堂"
+                ],
+                explanation: "「夢違観音像（ゆめたがいかんのんぞう）」は悪い夢を良い夢に変えてくれるという信仰を持つ白鳳文化の金銅仏で、「法隆寺」に安置されています（薬師寺には金堂薬師三尊像や東院堂聖観音像があります）。"
+            },
+            {
+                category: "18. 護国経典と国家仏教 (No.12)",
+                question: "天武天皇の時代から奈良時代にかけて、国家の安泰や五穀豊穣を祈る「鎮護国家」のために特に重視され、全国の国分寺にも安置・書写された代表的な護国経典はどれか？",
+                correctAnswer: "『金光明経（金光明最勝王経）』と『仁王経』・『法華経』",
+                dummyAnswers: [
+                    "『論語』と『千字文』",
+                    "『三経義疏』と『日本霊異記』",
+                    "『往生要集』と『愚管抄』"
+                ],
+                explanation: "天武天皇の時代から『金光明経』や『仁王経』などの護国経典が重視され、741年の国分寺建立の詔では全国の国分僧寺に『金光明最勝王経』、国分尼寺に『妙法蓮華経』を安置・書写させました。"
+            },
+            {
+                category: "19. 人物と業績の照合 (No.12)",
+                question: "プリントNo.12に登場する人物とその業績の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "稗田阿礼 ―― 日本最古の漢詩集『懐風藻』を編纂し、私設図書館「芸亭」を開設した。",
+                dummyAnswers: [
+                    "太安万侶 ―― 稗田阿礼が暗誦した内容を筆録して『古事記』を完成させた。",
+                    "舎人親王 ―― 国家の正史である『日本書紀』の編纂を主導した。",
+                    "石上宅嗣 ―― 奈良時代末期の文人で、私設公開図書館「芸亭」を設けた。"
+                ],
+                explanation: "私設公開図書館「芸亭（うんてい）」を設け、『懐風藻』の編纂にも関わったとされるのは「石上宅嗣（いそのかみのやかつぐ）」です。稗田阿礼は『古事記』の元となる帝紀・旧辞を暗誦した人物です。"
+            },
+            {
+                category: "20. 国家仏教・白鳳・天平文化の総合問題 (No.12)",
+                question: "プリントNo.12「国家仏教の展開と白鳳文化・天平文化」の総まとめとして、次の記述のうち正しいものはどれか？",
+                correctAnswer: "奈良時代には南都六宗の教理研究や鑑真による授戒制度の確立、行基・光明皇后の社会事業、神仏習合が進み、文化面では初唐影響の白鳳文化に続き盛唐影響の天平文化が栄えた。",
+                dummyAnswers: [
+                    "鑑真は行基とともに『日本書紀』を編纂し、平城京に私設図書館である芸亭を開設した。",
+                    "白鳳文化では乾漆像と塑像が主流となり、東大寺法華堂や正倉院宝庫が建設された。",
+                    "天平文化では大学で郡司の子弟が学び、国学で五位以上の貴族の子弟が学んだ。"
+                ],
+                explanation: "国家仏教（鎮護国家・南都六宗・鑑真と三戒壇・行基と光明皇后・神仏習合）と、白鳳文化（初唐・清新）・天平文化（盛唐・国際色・大学と国学・記紀万葉風土記・乾漆と塑像）の全体像をバッチリ押さえられました！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-purple-50 hover:border-purple-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-purple-700 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-purple-700 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-purple-50', 'hover:border-purple-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 5; // 100 / 20 = 5 points per question
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `20問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：国家仏教＆白鳳・天平文化マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！南都六宗・鑑真・行基・神仏習合から、白鳳文化・天平文化の文学・史書・乾漆像・塑像・正倉院宝物まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-purple-100 text-purple-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！白鳳文化と天平文化の違いや重要美術作品がしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-blue-100 text-blue-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント12要点まとめ」ボタンから、乾漆像と塑像の区別や白鳳・天平の建築・彫刻をおさらいしてみましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.12をもう一度チェック！「南都六宗・鑑真・行基・神仏習合」「白鳳文化（初唐・清新）」「天平文化（盛唐・国際色・記紀万葉風土記・乾漆と塑像）」を押さえて再挑戦しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
